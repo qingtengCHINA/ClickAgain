@@ -1,0 +1,67 @@
+name: ClickAgain
+options:
+  bundleIdPrefix: com.clickagain
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: false
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  ClickAgain:
+    type: application
+    platform: macOS
+    sources:
+      - path: ClickAgain
+        excludes:
+          - "**/*.md"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.clickagain.app
+        PRODUCT_NAME: ClickAgain
+        INFOPLIST_FILE: ClickAgain/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ClickAgain/Resources/ClickAgain.entitlements
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+    info:
+      path: ClickAgain/Resources/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: zh_CN
+        CFBundleDisplayName: ClickAgain
+        CFBundleIconName: AppIcon
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "2"
+        LSApplicationCategoryType: public.app-category.utilities
+        LSUIElement: true
+        NSAccessibilityUsageDescription: "ClickAgain 需要辅助功能权限来识别程序坞（Dock）图标点击，并最小化或隐藏当前活跃应用的窗口。"
+        NSHumanReadableCopyright: "Copyright © 2026 QingTengStudio. All rights reserved."
+
+  ClickAgainTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: ClickAgainTests
+        excludes:
+          - "**/*.md"
+    dependencies:
+      - target: ClickAgain
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.clickagain.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ClickAgain.app/Contents/MacOS/ClickAgain"
+        BUNDLE_LOADER: "$(TEST_HOST)"

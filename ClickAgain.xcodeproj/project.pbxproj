@@ -1,0 +1,522 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		28626BD3E6FFAAAC5B4F9BCE /* ClickDecisionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFBA056A421FF8397D09AB7D /* ClickDecisionPolicy.swift */; };
+		306CF33EE93BD249929E2AB7 /* WindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4691A3269ECCA252B4B27A1 /* WindowController.swift */; };
+		3B4E1708D3F295492E3FFFF9 /* StudioAttributionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08AD3B981AB2D15BE6B479DE /* StudioAttributionView.swift */; };
+		45124E05B6479B2520FC2634 /* ClickDecisionPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F857B5BF862A98D6BD0856E2 /* ClickDecisionPolicyTests.swift */; };
+		4A8AF028E5A4BFE0E555C30E /* ClickAgainApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA965B4872F0E67E386751B /* ClickAgainApp.swift */; };
+		53D82F8FDB5ED0CB3DB2B8BA /* DockClickEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9950FF5C7B3FF183EDA3CBF3 /* DockClickEngine.swift */; };
+		931A39E3B5D63BF7CB260815 /* AccessibilityPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576BE19609499D30B786F39C /* AccessibilityPermission.swift */; };
+		9DFAC5D7D7905F93C32702CB /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB2F6F6A0AEB969F584F0E1 /* MenuBarPopoverView.swift */; };
+		9FAE6FDA9E579B96E36B7238 /* StatusBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57A0F37695C5468F2C86DFEA /* StatusBadgeView.swift */; };
+		AF764A974A6861DFBEF4AD30 /* PreferencesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05F85275C060E620AFA9F9C1 /* PreferencesStore.swift */; };
+		BB56A4C2A23FC5764E4472F0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9DFAA50A6D5709E3250F0CCA /* Assets.xcassets */; };
+		CD00C363FD2928BDDFAB3F71 /* DockInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 279FE1EFBA7A5FB9EB7F7FBF /* DockInspector.swift */; };
+		CF629565C659046AE15E3004 /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 306D99AD75E817A4BBD2CF88 /* LaunchAtLoginManager.swift */; };
+		E7F79EBB0FA013A20C653F94 /* DockClickModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB996D4431D02724ADBD7EE9 /* DockClickModels.swift */; };
+		E955E22FD724C9E867DAA8A8 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8DADEDFD173477CE65DFBAF /* AppState.swift */; };
+		FAD825A96D7698E4DAE29119 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44418ADBE44282F5DE46869E /* SettingsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A8E2D2322E63BCECE3AA76E4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B15850A51A7CAF80BE6A9B6B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E4603AB17D33047A002DD562;
+			remoteInfo = ClickAgain;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		05F85275C060E620AFA9F9C1 /* PreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesStore.swift; sourceTree = "<group>"; };
+		08AD3B981AB2D15BE6B479DE /* StudioAttributionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioAttributionView.swift; sourceTree = "<group>"; };
+		279FE1EFBA7A5FB9EB7F7FBF /* DockInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockInspector.swift; sourceTree = "<group>"; };
+		306D99AD75E817A4BBD2CF88 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
+		44418ADBE44282F5DE46869E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		576BE19609499D30B786F39C /* AccessibilityPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessibilityPermission.swift; sourceTree = "<group>"; };
+		57A0F37695C5468F2C86DFEA /* StatusBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadgeView.swift; sourceTree = "<group>"; };
+		5AA4E06742DB24EB65579E7B /* ClickAgainTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClickAgainTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6CB2F6F6A0AEB969F584F0E1 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
+		885F1EF93157589757F9D609 /* ClickAgain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClickAgain.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9950FF5C7B3FF183EDA3CBF3 /* DockClickEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockClickEngine.swift; sourceTree = "<group>"; };
+		9DFAA50A6D5709E3250F0CCA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B4691A3269ECCA252B4B27A1 /* WindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowController.swift; sourceTree = "<group>"; };
+		B8DADEDFD173477CE65DFBAF /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		BAA965B4872F0E67E386751B /* ClickAgainApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickAgainApp.swift; sourceTree = "<group>"; };
+		BE690359B92C03CA492398D2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BFBA056A421FF8397D09AB7D /* ClickDecisionPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickDecisionPolicy.swift; sourceTree = "<group>"; };
+		EB996D4431D02724ADBD7EE9 /* DockClickModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockClickModels.swift; sourceTree = "<group>"; };
+		F1942421F075AFB853E210B3 /* ClickAgain.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClickAgain.entitlements; sourceTree = "<group>"; };
+		F857B5BF862A98D6BD0856E2 /* ClickDecisionPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickDecisionPolicyTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		19C8A38CCB37DEA590F235D4 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				57A0F37695C5468F2C86DFEA /* StatusBadgeView.swift */,
+				08AD3B981AB2D15BE6B479DE /* StudioAttributionView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		1D883B629ACAB2D610B13F3F /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				05F85275C060E620AFA9F9C1 /* PreferencesStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		2EC46E34F3FA687FF8C6D11E /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				6CB2F6F6A0AEB969F584F0E1 /* MenuBarPopoverView.swift */,
+				44418ADBE44282F5DE46869E /* SettingsView.swift */,
+				19C8A38CCB37DEA590F235D4 /* Components */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		4DC0A2C443E07F05ACCD3A1D /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9DFAA50A6D5709E3250F0CCA /* Assets.xcassets */,
+				F1942421F075AFB853E210B3 /* ClickAgain.entitlements */,
+				BE690359B92C03CA492398D2 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A09D7ABF41DA1A4510ADFD69 = {
+			isa = PBXGroup;
+			children = (
+				C76F1E37745137F80826E7E1 /* ClickAgain */,
+				AAC8A59EB48A0CC0EA2D6103 /* ClickAgainTests */,
+				D6F3C67B255877061E7EBB46 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA579D418AF9B2EDB5E88C91 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				576BE19609499D30B786F39C /* AccessibilityPermission.swift */,
+				BFBA056A421FF8397D09AB7D /* ClickDecisionPolicy.swift */,
+				9950FF5C7B3FF183EDA3CBF3 /* DockClickEngine.swift */,
+				EB996D4431D02724ADBD7EE9 /* DockClickModels.swift */,
+				279FE1EFBA7A5FB9EB7F7FBF /* DockInspector.swift */,
+				B4691A3269ECCA252B4B27A1 /* WindowController.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		AAC8A59EB48A0CC0EA2D6103 /* ClickAgainTests */ = {
+			isa = PBXGroup;
+			children = (
+				F857B5BF862A98D6BD0856E2 /* ClickDecisionPolicyTests.swift */,
+			);
+			path = ClickAgainTests;
+			sourceTree = "<group>";
+		};
+		B1EFAE6145EAC88B73111ED9 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B8DADEDFD173477CE65DFBAF /* AppState.swift */,
+				BAA965B4872F0E67E386751B /* ClickAgainApp.swift */,
+				306D99AD75E817A4BBD2CF88 /* LaunchAtLoginManager.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C76F1E37745137F80826E7E1 /* ClickAgain */ = {
+			isa = PBXGroup;
+			children = (
+				B1EFAE6145EAC88B73111ED9 /* App */,
+				AA579D418AF9B2EDB5E88C91 /* Core */,
+				4DC0A2C443E07F05ACCD3A1D /* Resources */,
+				1D883B629ACAB2D610B13F3F /* Storage */,
+				2EC46E34F3FA687FF8C6D11E /* UI */,
+			);
+			path = ClickAgain;
+			sourceTree = "<group>";
+		};
+		D6F3C67B255877061E7EBB46 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				885F1EF93157589757F9D609 /* ClickAgain.app */,
+				5AA4E06742DB24EB65579E7B /* ClickAgainTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3738DCDC329D1F825101BD6E /* ClickAgainTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9016B0329E8B7BE5ABFE9779 /* Build configuration list for PBXNativeTarget "ClickAgainTests" */;
+			buildPhases = (
+				967648D34716D127ABD77883 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9FF3C8769F2CC37648E88A36 /* PBXTargetDependency */,
+			);
+			name = ClickAgainTests;
+			packageProductDependencies = (
+			);
+			productName = ClickAgainTests;
+			productReference = 5AA4E06742DB24EB65579E7B /* ClickAgainTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E4603AB17D33047A002DD562 /* ClickAgain */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 415C04884DB60D65AF182CE4 /* Build configuration list for PBXNativeTarget "ClickAgain" */;
+			buildPhases = (
+				BBCC29ACB444A16824D04BE0 /* Sources */,
+				D5AD4A1039973F283A76C9C6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClickAgain;
+			packageProductDependencies = (
+			);
+			productName = ClickAgain;
+			productReference = 885F1EF93157589757F9D609 /* ClickAgain.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B15850A51A7CAF80BE6A9B6B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					3738DCDC329D1F825101BD6E = {
+						ProvisioningStyle = Manual;
+					};
+					E4603AB17D33047A002DD562 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 9DE4B6A00A9891611086193B /* Build configuration list for PBXProject "ClickAgain" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A09D7ABF41DA1A4510ADFD69;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D6F3C67B255877061E7EBB46 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E4603AB17D33047A002DD562 /* ClickAgain */,
+				3738DCDC329D1F825101BD6E /* ClickAgainTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D5AD4A1039973F283A76C9C6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB56A4C2A23FC5764E4472F0 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		967648D34716D127ABD77883 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				45124E05B6479B2520FC2634 /* ClickDecisionPolicyTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BBCC29ACB444A16824D04BE0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				931A39E3B5D63BF7CB260815 /* AccessibilityPermission.swift in Sources */,
+				E955E22FD724C9E867DAA8A8 /* AppState.swift in Sources */,
+				4A8AF028E5A4BFE0E555C30E /* ClickAgainApp.swift in Sources */,
+				28626BD3E6FFAAAC5B4F9BCE /* ClickDecisionPolicy.swift in Sources */,
+				53D82F8FDB5ED0CB3DB2B8BA /* DockClickEngine.swift in Sources */,
+				E7F79EBB0FA013A20C653F94 /* DockClickModels.swift in Sources */,
+				CD00C363FD2928BDDFAB3F71 /* DockInspector.swift in Sources */,
+				CF629565C659046AE15E3004 /* LaunchAtLoginManager.swift in Sources */,
+				9DFAC5D7D7905F93C32702CB /* MenuBarPopoverView.swift in Sources */,
+				AF764A974A6861DFBEF4AD30 /* PreferencesStore.swift in Sources */,
+				FAD825A96D7698E4DAE29119 /* SettingsView.swift in Sources */,
+				9FAE6FDA9E579B96E36B7238 /* StatusBadgeView.swift in Sources */,
+				3B4E1708D3F295492E3FFFF9 /* StudioAttributionView.swift in Sources */,
+				306CF33EE93BD249929E2AB7 /* WindowController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9FF3C8769F2CC37648E88A36 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E4603AB17D33047A002DD562 /* ClickAgain */;
+			targetProxy = A8E2D2322E63BCECE3AA76E4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		23E50EB75577F33FB5E9501D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClickAgain/Resources/ClickAgain.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = ClickAgain/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clickagain.app;
+				PRODUCT_NAME = ClickAgain;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		875A8FE6A902C6E571FE4B01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C2AF2D09D8EB7DC97D9C221D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clickagain.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClickAgain.app/Contents/MacOS/ClickAgain";
+			};
+			name = Debug;
+		};
+		F5FB74308F73756E1A1E2608 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clickagain.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClickAgain.app/Contents/MacOS/ClickAgain";
+			};
+			name = Release;
+		};
+		F63E360534078BD053D39CC8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		FC0ADB382EE68C62107CE0DE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClickAgain/Resources/ClickAgain.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = ClickAgain/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.clickagain.app;
+				PRODUCT_NAME = ClickAgain;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		415C04884DB60D65AF182CE4 /* Build configuration list for PBXNativeTarget "ClickAgain" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				23E50EB75577F33FB5E9501D /* Debug */,
+				FC0ADB382EE68C62107CE0DE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9016B0329E8B7BE5ABFE9779 /* Build configuration list for PBXNativeTarget "ClickAgainTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2AF2D09D8EB7DC97D9C221D /* Debug */,
+				F5FB74308F73756E1A1E2608 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9DE4B6A00A9891611086193B /* Build configuration list for PBXProject "ClickAgain" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				875A8FE6A902C6E571FE4B01 /* Debug */,
+				F63E360534078BD053D39CC8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B15850A51A7CAF80BE6A9B6B /* Project object */;
+}
