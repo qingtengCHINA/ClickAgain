@@ -259,22 +259,24 @@ struct SettingsView: View {
     }
 
     // ========================================================================
-    // 标签 4：软件介绍与关于
+    // 标签 4：软件介绍、实时更新与关于
     // ========================================================================
 
     private var aboutTab: some View {
         VStack(spacing: 14) {
-            Spacer(minLength: 6)
+            Spacer(minLength: 4)
 
             Image(nsImage: NSApplication.shared.applicationIconImage)
                 .resizable()
                 .interpolation(.high)
-                .frame(width: 72, height: 72)
+                .frame(width: 68, height: 68)
+                .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                .shadow(color: .black.opacity(0.10), radius: 6, y: 3)
 
             VStack(spacing: 4) {
                 Text("ClickAgain")
                     .font(.title2.weight(.semibold))
-                Text("版本 \(appVersionText)")
+                Text("当前版本 v\(appVersionText)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -287,16 +289,124 @@ struct SettingsView: View {
                 .padding(.horizontal, 24)
 
             StudioAttributionView(font: .subheadline)
-                .padding(.top, 4)
 
-            Spacer(minLength: 6)
+            aboutUpdateCard
+                .padding(.horizontal, 18)
+
+            Spacer(minLength: 4)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    @ViewBuilder
+    private var aboutUpdateCard: some View {
+        VStack(spacing: 8) {
+            switch appState.updateStatus {
+            case .idle:
+                HStack {
+                    Text("实时连接 GitHub Releases 检查最新版本")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("检查更新") {
+                        appState.checkForUpdates()
+                    }
+                    .controlSize(.small)
+                }
+
+            case .checking:
+                HStack(spacing: 8) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text("正在查询 GitHub 最新 Release…")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                }
+
+            case .upToDate(let latestVersion, _):
+                HStack {
+                    Label("已是最新版本（\(latestVersion)）", systemImage: "checkmark.circle.fill")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.green)
+                    Spacer()
+                    Button("重新检查") {
+                        appState.checkForUpdates()
+                    }
+                    .controlSize(.small)
+                }
+
+            case .updateAvailable(let info):
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Label("发现新版本 \(info.tagName)", systemImage: "sparkles")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.accentColor)
+                        Spacer()
+                        Button("查看说明") {
+                            appState.openReleasePage()
+                        }
+                        .buttonStyle(.link)
+                        .font(.caption)
+                        Button("一键更新") {
+                            appState.installAvailableUpdate()
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
+                    }
+                    if !info.releaseNotes.isEmpty {
+                        Text(info.releaseNotes)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                    }
+                }
+
+            case .downloading(let progress, let targetVersion):
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        Text("正在下载 \(targetVersion)…")
+                            .font(.caption.weight(.medium))
+                        Spacer()
+                        Text("\(Int((progress * 100).rounded()))%")
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                    ProgressView(value: progress)
+                        .progressViewStyle(.linear)
+                }
+
+            case .installing(let targetVersion):
+                HStack(spacing: 8) {
+                    ProgressView()
+                        .controlSize(.small)
+                    Text("正在校验并安装 \(targetVersion)，完成后将自动重启…")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                }
+
+            case .failed(let message):
+                HStack(spacing: 8) {
+                    Text(message)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                        .lineLimit(2)
+                    Spacer()
+                    Button("重试") {
+                        appState.checkForUpdates()
+                    }
+                    .controlSize(.small)
+                }
+            }
+        }
+        .padding(12)
+        .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+
     private var appVersionText: String {
-        let shortVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
-        let buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
+        let shortVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.1"
+        let buildNumber = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "3"
         return "\(shortVersion) (\(buildNumber))"
     }
 

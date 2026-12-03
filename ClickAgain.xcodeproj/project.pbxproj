@@ -10,9 +10,11 @@
 		28626BD3E6FFAAAC5B4F9BCE /* ClickDecisionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFBA056A421FF8397D09AB7D /* ClickDecisionPolicy.swift */; };
 		306CF33EE93BD249929E2AB7 /* WindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4691A3269ECCA252B4B27A1 /* WindowController.swift */; };
 		3B4E1708D3F295492E3FFFF9 /* StudioAttributionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08AD3B981AB2D15BE6B479DE /* StudioAttributionView.swift */; };
+		3DD406E5E86A8D004AFC5B14 /* ReleaseUpdaterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B4446237902391C30C1AF54 /* ReleaseUpdaterTests.swift */; };
 		45124E05B6479B2520FC2634 /* ClickDecisionPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F857B5BF862A98D6BD0856E2 /* ClickDecisionPolicyTests.swift */; };
 		4A8AF028E5A4BFE0E555C30E /* ClickAgainApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA965B4872F0E67E386751B /* ClickAgainApp.swift */; };
 		53D82F8FDB5ED0CB3DB2B8BA /* DockClickEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9950FF5C7B3FF183EDA3CBF3 /* DockClickEngine.swift */; };
+		6FE59EBE816EACBE6AF01D7F /* ReleaseUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F43E223C4F5457522117AB /* ReleaseUpdater.swift */; };
 		931A39E3B5D63BF7CB260815 /* AccessibilityPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576BE19609499D30B786F39C /* AccessibilityPermission.swift */; };
 		9DFAC5D7D7905F93C32702CB /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB2F6F6A0AEB969F584F0E1 /* MenuBarPopoverView.swift */; };
 		9FAE6FDA9E579B96E36B7238 /* StatusBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57A0F37695C5468F2C86DFEA /* StatusBadgeView.swift */; };
@@ -38,6 +40,7 @@
 /* Begin PBXFileReference section */
 		05F85275C060E620AFA9F9C1 /* PreferencesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesStore.swift; sourceTree = "<group>"; };
 		08AD3B981AB2D15BE6B479DE /* StudioAttributionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioAttributionView.swift; sourceTree = "<group>"; };
+		0B4446237902391C30C1AF54 /* ReleaseUpdaterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseUpdaterTests.swift; sourceTree = "<group>"; };
 		279FE1EFBA7A5FB9EB7F7FBF /* DockInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockInspector.swift; sourceTree = "<group>"; };
 		306D99AD75E817A4BBD2CF88 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
 		44418ADBE44282F5DE46869E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -47,6 +50,7 @@
 		6CB2F6F6A0AEB969F584F0E1 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
 		885F1EF93157589757F9D609 /* ClickAgain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClickAgain.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9950FF5C7B3FF183EDA3CBF3 /* DockClickEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockClickEngine.swift; sourceTree = "<group>"; };
+		99F43E223C4F5457522117AB /* ReleaseUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleaseUpdater.swift; sourceTree = "<group>"; };
 		9DFAA50A6D5709E3250F0CCA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B4691A3269ECCA252B4B27A1 /* WindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowController.swift; sourceTree = "<group>"; };
 		B8DADEDFD173477CE65DFBAF /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
@@ -113,6 +117,7 @@
 				9950FF5C7B3FF183EDA3CBF3 /* DockClickEngine.swift */,
 				EB996D4431D02724ADBD7EE9 /* DockClickModels.swift */,
 				279FE1EFBA7A5FB9EB7F7FBF /* DockInspector.swift */,
+				99F43E223C4F5457522117AB /* ReleaseUpdater.swift */,
 				B4691A3269ECCA252B4B27A1 /* WindowController.swift */,
 			);
 			path = Core;
@@ -122,6 +127,7 @@
 			isa = PBXGroup;
 			children = (
 				F857B5BF862A98D6BD0856E2 /* ClickDecisionPolicyTests.swift */,
+				0B4446237902391C30C1AF54 /* ReleaseUpdaterTests.swift */,
 			);
 			path = ClickAgainTests;
 			sourceTree = "<group>";
@@ -250,6 +256,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				45124E05B6479B2520FC2634 /* ClickDecisionPolicyTests.swift in Sources */,
+				3DD406E5E86A8D004AFC5B14 /* ReleaseUpdaterTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -267,6 +274,7 @@
 				CF629565C659046AE15E3004 /* LaunchAtLoginManager.swift in Sources */,
 				9DFAC5D7D7905F93C32702CB /* MenuBarPopoverView.swift in Sources */,
 				AF764A974A6861DFBEF4AD30 /* PreferencesStore.swift in Sources */,
+				6FE59EBE816EACBE6AF01D7F /* ReleaseUpdater.swift in Sources */,
 				FAD825A96D7698E4DAE29119 /* SettingsView.swift in Sources */,
 				9FAE6FDA9E579B96E36B7238 /* StatusBadgeView.swift in Sources */,
 				3B4E1708D3F295492E3FFFF9 /* StudioAttributionView.swift in Sources */,

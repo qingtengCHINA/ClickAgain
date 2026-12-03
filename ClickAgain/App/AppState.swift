@@ -1,6 +1,6 @@
-// [INPUT]: 依赖 Observation、AppKit、Core 模块引擎与权限工具、Storage/PreferencesStore、App/LaunchAtLoginManager
-// [OUTPUT]: 提供全局可观察应用状态协调器 AppState，统一驱动菜单栏界面、设置窗口与底层监听引擎
-// [POS]: App 模块的状态中枢，连接 SwiftUI 视图层与 Core 系统事件引擎
+// [INPUT]: 依赖 Observation、AppKit、Core 模块（引擎、权限与 ReleaseUpdater）、Storage/PreferencesStore、App/LaunchAtLoginManager
+// [OUTPUT]: 提供全局可观察应用状态协调器 AppState，统一驱动菜单栏界面、设置窗口、底层监听引擎与在线更新流程
+// [POS]: App 模块的状态中枢，连接 SwiftUI 视图层、Dock 事件引擎与 GitHub Release 更新服务
 // [PROTOCOL]: Update this header on change, then check GEMINI.md
 
 import AppKit
@@ -17,9 +17,11 @@ final class AppState {
     private let preferences: PreferencesStore
     private let engine: DockClickEngine
     private let launchAtLoginManager: LaunchAtLoginManager
+    private let updater: ReleaseUpdater
     private let isTestEnvironment: Bool
 
     private var permissionPollingTask: Task<Void, Never>?
+    private var updateTask: Task<Void, Never>?
 
     var isEnabled: Bool {
         didSet {
@@ -54,25 +56,27 @@ final class AppState {
     private(set) var lastAction: LastActionRecord?
     private(set) var launchAtLoginEnabled: Bool
     private(set) var launchAtLoginError: String?
+    private(set) var updateStatus: UpdateStatus = .idle
+
+    var currentVersionString: String {
+        updater.currentVersionString
+    }
 
     init(
         preferences: PreferencesStore = PreferencesStore(),
         launchAtLoginManager: LaunchAtLoginManager = LaunchAtLoginManager(),
+        updater: ReleaseUpdater = ReleaseUpdater(),
         isTestEnvironment: Bool = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
     ) {
         self.preferences = preferences
         self.launchAtLoginManager = launchAtLoginManager
+        self.updater = updater
         self.isTestEnvironment = isTestEnvironment
 
-        let initialEnabled = preferences.isEnabled
-        let initialBehavior = preferences.behavior
-        let initialFallback = preferences.fallbackToHideWhenUnminimizable
-        let initialExcluded = preferences.excludedApps
-
-        self.isEnabled = initialEnabled
-        self.behavior = initialBehavior
-        self.fallbackToHideWhenUnminimizable = initialFallback
-        self.excludedApps = initialExcluded
+        self.isEnabled = preferences.isEnabled
+        self.behavior = preferences.behavior
+        self.fallbackToHideWhenUnminimizable = preferences.fallbackToHideWhenUnminimizable
+        self.excludedApps = preferences.excludedApps
         self.hasAccessibilityPermission = isTestEnvironment ? false : AccessibilityPermission.isTrusted
         self.launchAtLoginEnabled = isTestEnvironment ? false : launchAtLoginManager.isEnabled
 
@@ -91,6 +95,7 @@ final class AppState {
             if !hasAccessibilityPermission {
                 startPermissionPolling()
             }
+            scheduleSilentStartupUpdateCheck()
         }
     }
 
@@ -120,6 +125,71 @@ final class AppState {
     func openAccessibilitySettings() {
         AccessibilityPermission.openSystemSettings()
         startPermissionPolling()
+    }
+
+    // ========================================================================
+    // GitHub Release 实时检查更新与一键更新
+    // ========================================================================
+
+    func checkForUpdates(silentOnFailure: Bool = false) {
+        guard !isTestEnvironment else { return }
+        if case .downloading = updateStatus { return }
+        if case .installing = updateStatus { return }
+
+        updateTask?.cancel()
+        if !silentOnFailure {
+            updateStatus = .checking
+        }
+
+        updateTask = Task { [weak self] in
+            guard let self else { return }
+            do {
+                let release = try await self.updater.fetchLatestRelease()
+                guard !Task.isCancelled else { return }
+                if let updateInfo = try ReleaseUpdater.evaluate(
+                    release: release,
+                    currentVersion: self.updater.currentVersion
+                ) {
+                    self.updateStatus = .updateAvailable(updateInfo)
+                } else {
+                    self.updateStatus = .upToDate(latestVersion: release.tagName, checkedAt: Date())
+                }
+            } catch {
+                guard !Task.isCancelled else { return }
+                if !silentOnFailure {
+                    self.updateStatus = .failed(error.localizedDescription)
+                }
+            }
+        }
+    }
+
+    func installAvailableUpdate() {
+        guard case .updateAvailable(let info) = updateStatus else { return }
+        updateTask?.cancel()
+        updateStatus = .downloading(progress: 0, targetVersion: info.tagName)
+
+        updateTask = Task { [weak self] in
+            guard let self else { return }
+            do {
+                try await self.updater.downloadAndInstall(
+                    update: info,
+                    onProgress: { [weak self] progress in
+                        self?.updateStatus = .downloading(progress: progress, targetVersion: info.tagName)
+                    },
+                    onStageInstalling: { [weak self] in
+                        self?.updateStatus = .installing(targetVersion: info.tagName)
+                    }
+                )
+            } catch {
+                guard !Task.isCancelled else { return }
+                self.updateStatus = .failed(error.localizedDescription)
+            }
+        }
+    }
+
+    func openReleasePage() {
+        let targetURL = updateStatus.availableUpdate?.releasePageURL ?? ReleaseUpdater.releasesPageURL
+        NSWorkspace.shared.open(targetURL)
     }
 
     // ========================================================================
@@ -170,7 +240,7 @@ final class AppState {
     }
 
     // ========================================================================
-    // 内部引擎同步与权限轮询
+    // 内部引擎同步、权限轮询与静默启动检查
     // ========================================================================
 
     private func syncEngineWithCurrentState() {
@@ -210,5 +280,13 @@ final class AppState {
     private func stopPermissionPolling() {
         permissionPollingTask?.cancel()
         permissionPollingTask = nil
+    }
+
+    private func scheduleSilentStartupUpdateCheck() {
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled, let self else { return }
+            self.checkForUpdates(silentOnFailure: true)
+        }
     }
 }

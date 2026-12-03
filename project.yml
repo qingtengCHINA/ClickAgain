@@ -41,8 +41,8 @@ targets:
         CFBundleDevelopmentRegion: zh_CN
         CFBundleDisplayName: ClickAgain
         CFBundleIconName: AppIcon
-        CFBundleShortVersionString: "1.0.0"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "1.0.1"
+        CFBundleVersion: "3"
         LSApplicationCategoryType: public.app-category.utilities
         LSUIElement: true
         NSAccessibilityUsageDescription: "ClickAgain 需要辅助功能权限来识别程序坞（Dock）图标点击，并最小化或隐藏当前活跃应用的窗口。"

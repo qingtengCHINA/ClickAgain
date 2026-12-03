@@ -1,7 +1,7 @@
 #!/usr/bin/env zsh
-# [INPUT]: 依赖 scripts/build.sh、hdiutil 与 dist/ClickAgain.app
-# [OUTPUT]: 生成包含 Applications 拖拽安装入口与自定义卷标的压缩安装包 dist/ClickAgain-<version>.dmg
-# [POS]: scripts 模块的发布打包脚本，产出可直接分发的 macOS DMG 安装包
+# [INPUT]: 依赖 scripts/build.sh、scripts/generate_dmg_background.swift、create-dmg 与 dist/ClickAgain.app
+# [OUTPUT]: 生成带 2x Retina 极简背景图、自定义卷标与精确图标排版的安装包 dist/ClickAgain-<version>.dmg
+# [POS]: scripts 模块的发布打包脚本，产出可直接分发的高颜值 macOS DMG 安装包
 # [PROTOCOL]: Update this header on change, then check GEMINI.md
 
 set -euo pipefail
@@ -14,57 +14,50 @@ cd "$ROOT_DIR"
 
 APP_PATH="$ROOT_DIR/dist/ClickAgain.app"
 VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_PATH/Contents/Info.plist")"
-VOLUME_NAME="ClickAgain"
-DMG_NAME="ClickAgain-${VERSION}.dmg"
-FINAL_DMG="$ROOT_DIR/dist/$DMG_NAME"
+ICON_SRC="$APP_PATH/Contents/Resources/AppIcon.icns"
+FINAL_DMG="$ROOT_DIR/dist/ClickAgain-${VERSION}.dmg"
+
 TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/clickagain-dmg.XXXXXX")"
 STAGING_DIR="$TMP_ROOT/staging"
-RW_DMG="$TMP_ROOT/ClickAgain-rw.dmg"
+BG_IMAGE="$TMP_ROOT/dmg-background.png"
 
 cleanup() {
-  if [[ -n "${MOUNT_POINT:-}" && -d "$MOUNT_POINT" ]]; then
-    hdiutil detach "$MOUNT_POINT" -force >/dev/null 2>&1 || true
-  fi
   rm -rf "$TMP_ROOT"
 }
 trap cleanup EXIT
 
-# 2. 准备暂存目录（ClickAgain.app + Applications 软链接）
+# 2. 渲染 @2x Retina (1320x840, 144DPI) 极简高级安装器背景图
+echo "正在生成 Retina 安装器背景图..."
+swift "$ROOT_DIR/scripts/generate_dmg_background.swift" "$BG_IMAGE" "$VERSION"
+
+# 3. 准备干净的源目录（仅放 ClickAgain.app，Applications 快捷方式由 create-dmg 定位生成）
 mkdir -p "$STAGING_DIR"
 cp -R "$APP_PATH" "$STAGING_DIR/ClickAgain.app"
-ln -s /Applications "$STAGING_DIR/Applications"
 
-# 3. 创建临时可读写镜像并写入自定义卷标图标
-echo "正在创建 DMG 镜像..."
-hdiutil create \
-  -volname "$VOLUME_NAME" \
-  -srcfolder "$STAGING_DIR" \
-  -ov \
-  -format UDRW \
-  "$RW_DMG" >/dev/null
+# 若存在同名残留挂载卷，先卸载避免冲突
+for vol in /Volumes/ClickAgain*(N); do
+  hdiutil detach "$vol" -force >/dev/null 2>&1 || true
+done
 
-MOUNT_POINT="$(hdiutil attach -readwrite -noverify -noautoopen "$RW_DMG" | awk '/\/Volumes\// {print substr($0, index($0, "/Volumes/"))}' | tail -n 1)"
-
-ICON_SRC="$APP_PATH/Contents/Resources/AppIcon.icns"
-if [[ -f "$ICON_SRC" && -d "$MOUNT_POINT" ]]; then
-  cp "$ICON_SRC" "$MOUNT_POINT/.VolumeIcon.icns"
-  if command -v SetFile >/dev/null 2>&1; then
-    SetFile -a C "$MOUNT_POINT" || true
-  fi
-fi
-
-# 等待磁盘同步后卸载临时镜像
-sync
-hdiutil detach "$MOUNT_POINT" >/dev/null
-MOUNT_POINT=""
-
-# 4. 转换为高压缩率只读 UDZO DMG 并校验完整性
 rm -f "$FINAL_DMG"
-hdiutil convert \
-  "$RW_DMG" \
-  -format UDZO \
-  -imagekey zlib-level=9 \
-  -o "$FINAL_DMG" >/dev/null
+
+# 4. 使用 create-dmg 生成带精确 Finder 排版、隐藏工具栏/路径栏与自定义背景的压缩 DMG
+echo "正在构建精致排版 DMG 镜像..."
+create-dmg \
+  --volname "ClickAgain" \
+  --volicon "$ICON_SRC" \
+  --background "$BG_IMAGE" \
+  --window-pos 260 180 \
+  --window-size 660 448 \
+  --icon-size 104 \
+  --text-size 13 \
+  --icon "ClickAgain.app" 185 205 \
+  --hide-extension "ClickAgain.app" \
+  --app-drop-link 475 205 \
+  --no-internet-enable \
+  --format UDZO \
+  "$FINAL_DMG" \
+  "$STAGING_DIR"
 
 hdiutil verify "$FINAL_DMG" >/dev/null
 
