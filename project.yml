@@ -35,14 +35,18 @@ targets:
         LD_RUNPATH_SEARCH_PATHS:
           - "$(inherited)"
           - "@executable_path/../Frameworks"
+      configs:
+        Release:
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+          ENABLE_HARDENED_RUNTIME: YES
     info:
       path: ClickAgain/Resources/Info.plist
       properties:
         CFBundleDevelopmentRegion: zh_CN
         CFBundleDisplayName: ClickAgain
         CFBundleIconName: AppIcon
-        CFBundleShortVersionString: "1.0.1"
-        CFBundleVersion: "3"
+        CFBundleShortVersionString: "1.0.2"
+        CFBundleVersion: "4"
         LSApplicationCategoryType: public.app-category.utilities
         LSUIElement: true
         NSAccessibilityUsageDescription: "ClickAgain 需要辅助功能权限来识别程序坞（Dock）图标点击，并最小化或隐藏当前活跃应用的窗口。"

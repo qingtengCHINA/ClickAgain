@@ -63,7 +63,15 @@
 
 ## 安装与使用
 
-1. 前往 [GitHub Releases](https://github.com/qingtengCHINA/ClickAgain/releases/latest) 下载最新的 `ClickAgain-x.x.x.dmg`。
+### Homebrew 安装（推荐）
+
+```zsh
+brew install --cask qingtengCHINA/tap/clickagain
+```
+
+### 直接下载安装包（已通过 Developer ID 签名与 Apple 官方公证）
+
+1. 前往 [GitHub Releases](https://github.com/qingtengCHINA/ClickAgain/releases/latest) 下载最新的通用版 `ClickAgain-x.x.x.dmg`（同时支持 Apple Silicon 与 Intel Mac）。
 2. 双击打开安装包，将左侧的 **ClickAgain** 拖入右侧 **Applications** 文件夹。
 3. 启动 **ClickAgain**，在 **系统设置 → 隐私与安全性 → 辅助功能** 中勾选允许 `ClickAgain`（授权后自动生效，无需重启）。
 
@@ -73,7 +81,7 @@
 
 ## 系统要求
 
-- macOS 14.0 (Sonoma) 及以上
+- macOS 14.0 (Sonoma) 及以上（Universal 通用二进制：支持 Apple Silicon 与 Intel）
 - 辅助功能（Accessibility）权限
 
 ---

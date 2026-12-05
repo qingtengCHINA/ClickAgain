@@ -63,7 +63,15 @@ On Windows, clicking an already-active app on the taskbar minimizes it right bac
 
 ## Installation
 
-1. Download the latest `ClickAgain-x.x.x.dmg` from [GitHub Releases](https://github.com/qingtengCHINA/ClickAgain/releases/latest).
+### Homebrew (Recommended)
+
+```zsh
+brew install --cask qingtengCHINA/tap/clickagain
+```
+
+### Direct Download (Developer ID Signed & Apple Notarized)
+
+1. Download the latest Universal `ClickAgain-x.x.x.dmg` (Apple Silicon + Intel) from [GitHub Releases](https://github.com/qingtengCHINA/ClickAgain/releases/latest).
 2. Open the DMG and drag **ClickAgain** into the **Applications** folder.
 3. Launch **ClickAgain** and grant permission in **System Settings → Privacy & Security → Accessibility**. It activates immediately without restarting.
 
@@ -73,7 +81,7 @@ On Windows, clicking an already-active app on the taskbar minimizes it right bac
 
 ## Requirements
 
-- macOS 14.0 (Sonoma) or later
+- macOS 14.0 (Sonoma) or later (Universal: Apple Silicon & Intel)
 - Accessibility permission (`AXIsProcessTrusted`)
 
 ---
