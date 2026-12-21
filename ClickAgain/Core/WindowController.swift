@@ -399,6 +399,33 @@ private enum WindowAccessBridge {
         return (minimized, fullscreenOnly)
     }
 
+    /// 复核一组已最小化的窗口：只对仍存在但被意外还原的普通窗口重新写入 AXMinimized。
+    /// 已关闭/失效的窗口读取不到属性会被跳过，全屏窗口也保持不动。
+    static func reassertMinimizedIfRestored(_ boxes: [WindowBox]) async -> Int {
+        guard !boxes.isEmpty else { return 0 }
+
+        return await withTaskGroup(of: Bool.self) { group in
+            for box in boxes {
+                group.addTask {
+                    let window = box.element
+                    guard copyBoolAttribute(kAXMinimizedAttribute, from: window) == false,
+                          let subrole = copyStringAttribute(kAXSubroleAttribute, from: window),
+                          minimizableSubroles.contains(subrole),
+                          copyBoolAttribute(fullScreenAttribute, from: window) != true else {
+                        return false
+                    }
+                    return setBoolAttribute(kAXMinimizedAttribute, on: window, to: true)
+                }
+            }
+
+            var restoredCount = 0
+            for await succeeded in group where succeeded {
+                restoredCount += 1
+            }
+            return restoredCount
+        }
+    }
+
     /// 并发同时还原一组窗口，返回实际还原的窗口数量。
     static func restoreWindowsTogether(_ boxes: [WindowBox]) async -> Int {
         guard !boxes.isEmpty else { return 0 }
@@ -527,6 +554,13 @@ final class WindowController {
     /// 并发还原一组由 ClickAgain 最小化的窗口；已被手动还原、已关闭或暂不可写的窗口自动跳过。
     func restoreMinimizedWindows(_ windows: [AXUIElement]) async -> Int {
         await WindowAccessBridge.restoreWindowsTogether(
+            windows.map(WindowAccessBridge.WindowBox.init)
+        )
+    }
+
+    /// 兜底复核：重新收起在最小化动画结束后被 Dock 弹回的窗口，返回修复的窗口数量。
+    func reassertMinimizedIfRestored(_ windows: [AXUIElement]) async -> Int {
+        await WindowAccessBridge.reassertMinimizedIfRestored(
             windows.map(WindowAccessBridge.WindowBox.init)
         )
     }

@@ -16,8 +16,18 @@ import os
 final class DockClickEngine {
     private static let logger = Logger(subsystem: "com.clickagain.app", category: "DockClickEngine")
 
-    /// 在鼠标抬起后短暂延迟执行，让 Dock 先完成自身的按压态复原与常规处理，避免状态卡滞。
+    /// 中键新建窗口等非最小化动作的短暂延迟，让 Dock 先完成自身处理。
     private static let postClickExecutionDelay: Duration = .milliseconds(45)
+
+    /// “还原全部窗口”前的短暂延迟，让 Dock 先完成自身的激活与单窗恢复处理。
+    private static let postRestoreExecutionDelay: Duration = .milliseconds(45)
+
+    /// 最小化前必须等 Dock 自己的点击周期彻底结束。较新的 macOS 在点击活跃应用图标后
+    /// 数百毫秒内仍可能触发一次“重新打开”，过早写入 AXMinimized 会被它立刻还原。
+    private static let postMinimizeSettleDelay: Duration = .milliseconds(300)
+
+    /// 最小化后的兜底校验时机，覆盖 Dock 响应较慢时延迟还原的情况。
+    private static let postMinimizeVerificationDelay: Duration = .milliseconds(600)
 
     private let dockInspector: DockInspector
     private let windowController: WindowController
@@ -35,6 +45,14 @@ final class DockClickEngine {
     private var lastMiddleTriggeredByKey: [String: TimeInterval] = [:]
     private var pendingMiddleExecutionTask: Task<Void, Never>?
     private var minimizeAllTask: Task<Void, Never>?
+
+    private struct MinimizeVerification {
+        let id: UUID
+        let task: Task<Void, Never>
+    }
+
+    private var minimizeVerifications: [pid_t: MinimizeVerification] = [:]
+    private var interactionGeneration: UInt64 = 0
 
     /// 登记由 ClickAgain 最小化的窗口，用于“再次点击 Dock 图标时一次性全部还原”。
     private struct RestorableApp {
@@ -126,6 +144,8 @@ final class DockClickEngine {
         pendingMiddleExecutionTask = nil
         minimizeAllTask?.cancel()
         minimizeAllTask = nil
+        cancelAllMinimizeVerifications()
+        interactionGeneration &+= 1
         pendingDownRecord = nil
         pendingRestoreCandidate = nil
         pendingMiddleDownRecord = nil
@@ -169,6 +189,8 @@ final class DockClickEngine {
 
     private func handleSystemWake() {
         dockInspector.invalidateDockCache()
+        cancelAllMinimizeVerifications()
+        interactionGeneration &+= 1
         pendingDownRecord = nil
         pendingRestoreCandidate = nil
         pendingMiddleDownRecord = nil
@@ -249,6 +271,7 @@ final class DockClickEngine {
     private func handleLeftMouseDown(location: CGPoint, modifiers: ModifierMask, clickCount: Int64) {
         pendingDownRecord = nil
         pendingRestoreCandidate = nil
+        interactionGeneration &+= 1
 
         guard config.isEnabled else { return }
 
@@ -358,11 +381,14 @@ final class DockClickEngine {
 
     private func scheduleWindowAction(for target: RunningAppSnapshot, behavior: MinimizeBehavior) {
         pendingExecutionTask?.cancel()
+        cancelMinimizeVerification(for: target.processIdentifier)
         let fallbackToHide = config.fallbackToHideWhenUnminimizable
+        let scheduledGeneration = interactionGeneration
 
         pendingExecutionTask = Task { [weak self] in
-            try? await Task.sleep(for: Self.postClickExecutionDelay)
+            try? await Task.sleep(for: Self.postMinimizeSettleDelay)
             guard !Task.isCancelled, let self else { return }
+            guard self.interactionGeneration == scheduledGeneration else { return }
 
             // 再次确认目标应用仍为当前活跃应用，防止极短时间内已切换窗口
             guard let frontmost = NSWorkspace.shared.frontmostApplication,
@@ -377,6 +403,10 @@ final class DockClickEngine {
             )
 
             self.registerMinimizedWindows(minimizedWindows, snapshot: target)
+
+            if !minimizedWindows.isEmpty {
+                self.scheduleMinimizeVerification(windows: minimizedWindows, snapshot: target)
+            }
 
             let record = LastActionRecord(
                 appName: frontmost.localizedName ?? target.localizedName ?? "未知应用",
@@ -543,6 +573,8 @@ final class DockClickEngine {
 
         switch result {
         case .success(let record):
+            // 用户已开始这次还原点击，停止该应用的兜底校验，避免与用户的还原意图打架。
+            cancelMinimizeVerification(for: record.targetApp.processIdentifier)
             pendingRestoreCandidate = record
         case .failure(let reason):
             if dockItem?.isApplicationDockItem == true {
@@ -554,11 +586,12 @@ final class DockClickEngine {
     /// 在抬起并确认后延迟还原，让 Dock 先完成自身的激活与单窗恢复处理。
     private func scheduleRestore(for target: RunningAppSnapshot) {
         pendingRestoreTask?.cancel()
+        cancelMinimizeVerification(for: target.processIdentifier)
         guard let entry = restorableApps[target.processIdentifier] else { return }
         let windows = entry.windows
 
         pendingRestoreTask = Task { [weak self] in
-            try? await Task.sleep(for: Self.postClickExecutionDelay)
+            try? await Task.sleep(for: Self.postRestoreExecutionDelay)
             guard !Task.isCancelled, let self else { return }
 
             let restoredCount = await self.windowController.restoreMinimizedWindows(windows)
@@ -578,6 +611,45 @@ final class DockClickEngine {
                 )
             )
         }
+    }
+
+    /// 最小化动画结束后复核窗口是否仍处于收起状态；若被 Dock 的延迟处理弹回则重新收起一次。
+    private func scheduleMinimizeVerification(windows: [AXUIElement], snapshot: RunningAppSnapshot) {
+        guard !windows.isEmpty else { return }
+        let pid = snapshot.processIdentifier
+        cancelMinimizeVerification(for: pid)
+        let id = UUID()
+
+        let task = Task { [weak self] in
+            try? await Task.sleep(for: Self.postMinimizeVerificationDelay)
+            guard !Task.isCancelled, let self else { return }
+            guard self.minimizeVerifications[pid]?.id == id else { return }
+            self.minimizeVerifications.removeValue(forKey: pid)
+            guard self.config.isEnabled,
+                  self.config.behavior == .minimizeWindows,
+                  self.restorableApps[pid] != nil else {
+                return
+            }
+
+            let restored = await self.windowController.reassertMinimizedIfRestored(windows)
+            if restored > 0 {
+                Self.logger.info(
+                    "检测到窗口被 Dock 延迟还原，已重新收起 \(snapshot.localizedName ?? "Unknown", privacy: .public) 的 \(restored) 个窗口"
+                )
+            }
+        }
+        minimizeVerifications[pid] = MinimizeVerification(id: id, task: task)
+    }
+
+    private func cancelMinimizeVerification(for pid: pid_t) {
+        minimizeVerifications.removeValue(forKey: pid)?.task.cancel()
+    }
+
+    private func cancelAllMinimizeVerifications() {
+        for entry in minimizeVerifications.values {
+            entry.task.cancel()
+        }
+        minimizeVerifications.removeAll(keepingCapacity: true)
     }
 
     /// 登记新一批由 ClickAgain 最小化的窗口；同一应用重复触发时合并追加并刷新快照。
